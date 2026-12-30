@@ -14,7 +14,7 @@ Donations are very much appreciated, but never required: ☕ [ko-fi.com/mercuryu
 
 ## Download
 
-- [Download 1.0 (.zip)](downloads/SuperMarioRPG-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
+- [Download 1.0 (.zip)](https://github.com/MercuryUwU/super-mario-rpg-3ds/raw/main/downloads/SuperMarioRPG-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
   SHA-256 `69dacb21bdbdcbedc99c8d85d117e0ba38ccc9c0228d694823a437546d9e7e28`
 
 **No ROM is included.** You need your own copy: Super Mario RPG: Legend of the Seven Stars (USA), 4 MB, SHA-1 `a4f7539054c359fe3f360b0e6b72e394439fe9df`.
