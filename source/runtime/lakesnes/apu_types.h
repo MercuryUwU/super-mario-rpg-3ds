@@ -1,0 +1,97 @@
+// from LakeSnes (MIT, see LICENSE.txt)
+#include <stdint.h>
+#include <stdbool.h>
+typedef struct DspChannel {
+  // pitch
+  uint16_t pitch;
+  uint16_t pitchCounter;
+  bool pitchModulation;
+  // brr decoding
+  int16_t decodeBuffer[12];
+  uint8_t bufferOffset;
+  uint8_t srcn;
+  uint16_t decodeOffset;
+  uint8_t blockOffset; // offset within brr block
+  uint8_t brrHeader;
+  bool useNoise;
+  uint8_t startDelay;
+  // adsr, envelope, gain
+  uint8_t adsrRates[4]; // attack, decay, sustain, gain
+  uint8_t adsrState; // 0: attack, 1: decay, 2: sustain, 3: release
+  uint8_t sustainLevel;
+  uint8_t gainSustainLevel;
+  bool useGain;
+  uint8_t gainMode;
+  bool directGain;
+  uint16_t gainValue; // for direct gain
+  uint16_t preclampGain; // for bent increase
+  uint16_t gain;
+  // keyon/off
+  bool keyOn;
+  bool keyOff;
+  // output
+  int16_t sampleOut; // final sample, to be multiplied by channel volume
+  int8_t volumeL;
+  int8_t volumeR;
+  bool echoEnable;
+} DspChannel;
+
+typedef struct Dsp {
+  // mirror ram
+  uint8_t ram[0x80];
+  // 8 channels
+  DspChannel channel[8];
+  // overarching
+  uint16_t counter;
+  uint16_t dirPage;
+  bool evenCycle;
+  bool mute;
+  bool reset;
+  int8_t masterVolumeL;
+  int8_t masterVolumeR;
+  // accumulation
+  int16_t sampleOutL;
+  int16_t sampleOutR;
+  int16_t echoOutL;
+  int16_t echoOutR;
+  // noise
+  int16_t noiseSample;
+  uint8_t noiseRate;
+  // echo
+  bool echoWrites;
+  int8_t echoVolumeL;
+  int8_t echoVolumeR;
+  int8_t feedbackVolume;
+  uint16_t echoBufferAdr;
+  uint16_t echoDelay;
+  uint16_t echoLength;
+  uint16_t echoBufferIndex;
+  uint8_t firBufferIndex;
+  int8_t firValues[8];
+  int16_t firBufferL[8];
+  int16_t firBufferR[8];
+  // sample ring buffer (1024 samples, *2 for stereo)
+} Dsp;
+
+typedef struct Spc {
+  // registers
+  uint8_t a;
+  uint8_t x;
+  uint8_t y;
+  uint8_t sp;
+  uint16_t pc;
+  // flags
+  bool c;
+  bool z;
+  bool v;
+  bool n;
+  bool i;
+  bool h;
+  bool p;
+  bool b;
+  // stopping
+  bool stopped;
+  // reset
+  bool resetWanted;
+} Spc;
+

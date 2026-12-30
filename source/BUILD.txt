@@ -1,0 +1,26 @@
+Building Super Mario RPG for 3DS
+================================
+You need your own Super Mario RPG - Legend of the Seven Stars (USA) ROM (4 MB, CRC32 1B8A0625). It is
+never included. Python 3, gcc and bash for the PC parts.
+
+For the 3DS: devkitARM (devkitPro) with libctru, citro3d and citro2d in /opt/devkitpro, makerom and
+bannertool on PATH, and OpenDSP built beforehand (set OPENDSP to its folder with include/ and lib/).
+
+1. platform/build_3ds.sh smrpg ROM OUTDIR
+   translates the game's code for both processors (65816 and SA-1) to C (tools/recomp.py, with the code
+   addresses in games/smrpg/entries.txt), compiles it with the runtime and writes SuperMarioRPG.3dsx and
+   SuperMarioRPG.cia. The ROM is not packed: the program reads the player's own copy from the SD card.
+   OUTDIR/rc holds C code made from the ROM. Don't share it.
+2. PANEL=games/smrpg/panel.c tools/build_host.sh ROM RCDIR OUTBIN games/smrpg/entries.txt
+   builds a PC test program: OUTBIN ROM FRAMES [-pad FILE] [-shot N DIR] [-save FRAME FILE] [-load FILE]
+   [-check] [-prof FILE] ...; the options are in runtime/main_host.c.
+
+runtime/          SNES memory map, DMA, picture (ppu.c), sound (apu.c, lakesnes/), the SA-1 chip (sa1.c,
+                  cpu_sa1.c), the 3DS app (main_3ds.c), the bottom screen (panel.c, rpg.c).
+games/smrpg/      panel.c: map, party, enemies, items, START skip, and the way to the goal.
+                  guide.h: the story steps and doors, made by guide/gen.py.
+                  Faces, names, maps and exits are read from the player's ROM.
+games/smrpg/guide/   steps.py holds the 78 steps in our own words; ROM=your.sfc python3 gen.py writes guide.h.
+                  bot.c is a test player that follows only the guide: build it as PANEL and start with -bot.
+                  check.c and check.py compare the program's search with gen.py's; skip_test.c tests START.
+test/             checks of the processor code and the picture against LakeSnes and bsnes.
